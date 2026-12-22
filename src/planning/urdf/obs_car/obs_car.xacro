@@ -1,35 +1,49 @@
-<!-- 底盘 -->
+<?xml version="1.0"?>
+<!-- =============================================================================
+     obs_car.xacro —— 障碍车模型
+     =============================================================================
+     作用：定义障碍车（可多辆）的 URDF 模型。
+     说明：通过 create_obs_car 宏按 id 生成多辆障碍车，
+           每辆障碍车由 base_footprint_obsN 与 base_link_obsN 组成。
+-->
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="obs_car">
-    <!-- 颜色 -->
+    <!-- 颜色：蓝色障碍车材质 -->
     <material name="blue">
         <color rgba="0.2 0.2 0.8 0.9"/>
     </material>
 
-    <!-- 根坐标 -->
+    <!-- 根坐标系：地图坐标系（固定参考系） -->
     <link name="map"/>
 
-    <!-- 障碍车生成函数, 参数: id号, 长宽高-->
+    <!-- 障碍车生成宏：按 id 生成一辆障碍车
+         params: id           —— 障碍车 id（用于命名区分）
+                 car_length   —— 车长（单位：m）
+                 car_width    —— 车宽（单位：m）
+                 car_height   —— 车高（单位：m）
+                 color        —— 车身颜色（材质名） -->
     <xacro:macro name="create_obs_car" params="id car_length car_width car_height color">
-        <!-- 底盘在map的投影点 -->
+        <!-- 底盘在地图上的投影点（位于地面上） -->
         <link name="base_footprint_obs${id}"/>
 
-        <!-- 底盘 -->
+        <!-- 障碍车底盘（车身本体） -->
         <link name="base_link_obs${id}">
             <visual>
+                <!-- 长方体车身，尺寸由参数指定 -->
                 <geometry>
                     <box size="${car_length} ${car_width} ${car_height}"/>
                 </geometry>
+                <!-- 使用指定颜色材质 -->
                 <material name="${color}"/>
             </visual>
         </link>
 
-        <!-- 投影点关联到地图 -->
+        <!-- 投影点关联到地图（固定关节） -->
         <joint name="footprint${id}_to_map" type="fixed">
             <parent link="map"/>
             <child link="base_footprint_obs${id}"/>
         </joint>
 
-        <!-- 底盘关联到投影点 -->
+        <!-- 底盘关联到投影点（固定关节），z 方向抬高车高/2，使车身底面离地 -->
         <joint name="base_to_footprint${id}" type="fixed">
             <parent link="base_footprint_obs${id}"/>
             <child link="base_link_obs${id}"/>
@@ -37,11 +51,12 @@
         </joint>
     </xacro:macro>
 
-    <!-- 调用函数 -->
+    <!-- 调用宏生成三辆障碍车（普通小轿车尺寸） -->
     <xacro:create_obs_car id="1" car_length="3.0" car_width="1.6" car_height="1.2" color="blue"/>
     <xacro:create_obs_car id="2" car_length="3.0" car_width="1.6" car_height="1.2" color="blue"/>
     <xacro:create_obs_car id="3" car_length="3.0" car_width="1.6" car_height="1.2" color="blue"/>
 
+    <!-- （可选）不同尺寸的障碍车示例，当前注释掉，需要时取消注释 -->
     <!-- <xacro:create_obs_car id="1" car_length="8.0" car_width="2.6" car_height="1.2" color="blue"/>
     <xacro:create_obs_car id="2" car_length="6.0" car_width="2.0" car_height="1.2" color="blue"/>
     <xacro:create_obs_car id="3" car_length="3.0" car_width="7.6" car_height="1.2" color="blue"/> -->

@@ -1,4 +1,7 @@
-# 轨迹
+# =============================================================================
+# LocalTrajectory.msg —— 局部轨迹消息
+# =============================================================================
+# 描述：由局部路径与速度曲线合成得到的完整局部轨迹，带时间信息。
 
-std_msgs/Header header                  # 消息头, 用于坐标系和时间同步
-LocalTrajectoryPoint[] local_trajectory # 轨迹
+std_msgs/Header header                  # 消息头：包含时间戳与坐标系，用于时间与空间同步
+LocalTrajectoryPoint[] local_trajectory # 轨迹：轨迹点数组，按时间顺序排列

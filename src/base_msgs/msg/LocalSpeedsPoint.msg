@@ -1,9 +1,13 @@
-# 速度点
+# =============================================================================
+# LocalSpeedsPoint.msg —— 速度点消息
+# =============================================================================
+# 描述：速度规划结果中的单个采样点，描述某时刻 / 某弧长处的
+# 速度、加速度与加加速度等信息。
 
-float64 t                       # t
-float64 s_2path                 # s_2path
-float64 ds_dt_2path             # ds_dt_2path
-float64 dds_dt_2path            # dds_dt_2path
-float64 speed                   # 速度
-float64 acceleration            # 加速度
-float64 dacceleration           # 加加速度
+float64 t                       # t：时间（单位：s）
+float64 s_2path                 # s_2path：该点沿路径的弧长
+float64 ds_dt_2path             # ds_dt_2path：弧长对时间的一阶导数
+float64 dds_dt_2path            # dds_dt_2path：弧长对时间的二阶导数
+float64 speed                   # 速度：当前速度（单位：m/s）
+float64 acceleration            # 加速度：当前加速度（单位：m/s^2）
+float64 dacceleration           # 加加速度：当前加加速度（单位：m/s^3）

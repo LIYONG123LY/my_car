@@ -1,30 +1,37 @@
-<!-- 雷达 -->
+<?xml version="1.0"?>
+<!-- =============================================================================
+     car_radar.xacro —— 主车雷达
+     =============================================================================
+     作用：定义主车顶部的雷达模型，并固定在底盘上。
+-->
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
-    <!-- 雷达尺寸 -->
-    <xacro:property name="radar_radius" value="0.2"/>
-    <xacro:property name="radar_height" value="0.2"/>
+    <!-- 雷达尺寸（单位：m） -->
+    <xacro:property name="radar_radius" value="0.2"/>  <!-- 半径 -->
+    <xacro:property name="radar_height" value="0.2"/>  <!-- 高度 -->
 
-    <!-- 雷达偏移量 -->
-    <xacro:property name="radar_joint_x" value="0.0"/>
-    <xacro:property name="radar_joint_y" value="0.0"/>
-    <xacro:property name="radar_joint_z" value="${car_height / 2.0 + radar_height / 2.0}"/>
+    <!-- 雷达安装偏移量（相对 base_link 的 x/y/z 位置） -->
+    <xacro:property name="radar_joint_x" value="0.0"/>   <!-- 居中 -->
+    <xacro:property name="radar_joint_y" value="0.0"/>   <!-- 居中 -->
+    <xacro:property name="radar_joint_z" value="${car_height / 2.0 + radar_height / 2.0}"/> <!-- 车顶上方 -->
 
-    <!-- 颜色 -->
+    <!-- 颜色：蓝色雷达材质 -->
     <material name="blue">
         <color rgba="0.2 0.0 0.7 0.8"/>
     </material>
 
-    <!-- 雷达几何 -->
+    <!-- 雷达几何体 -->
     <link name="radar">
         <visual>
+            <!-- 圆柱体雷达 -->
             <geometry>
                 <cylinder radius="${radar_radius}" length="${radar_height}"/>
             </geometry>
+            <!-- 蓝色材质 -->
             <material name="blue"/>
         </visual>
     </link>
 
-    <!-- 雷达关联到base_link -->
+    <!-- 雷达关联到 base_link（固定关节） -->
     <joint name="radar2base_link" type="fixed">
         <parent link="base_link"/>
         <child link="radar"/>

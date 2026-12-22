@@ -1,5 +1,9 @@
-# 绘制信息
+# =============================================================================
+# PlotInfo.msg —— 绘图信息消息
+# =============================================================================
+# 描述：用于可视化的信息集合，包含局部轨迹与障碍物信息，
+# 供 data_plot 绘图节点订阅并展示。
 
-std_msgs/Header header                  # 消息头, 用于坐标系和时间同步
-LocalTrajectory trajectory_info         # 轨迹信息
-ObsInfo[] obs_info                      # 障碍物信息
+std_msgs/Header header                  # 消息头：包含时间戳与坐标系，用于时间与空间同步
+LocalTrajectory trajectory_info         # 轨迹信息：待绘制的局部轨迹
+ObsInfo[] obs_info                      # 障碍物信息：待绘制的障碍物信息数组

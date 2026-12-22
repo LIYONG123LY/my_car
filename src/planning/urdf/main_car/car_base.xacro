@@ -1,44 +1,53 @@
-<!-- 底盘 -->
+<?xml version="1.0"?>
+<!-- =============================================================================
+     car_base.xacro —— 主车底盘
+     =============================================================================
+     作用：定义主车底盘（车身）的几何模型与坐标变换关系。
+     结构：map（根坐标）→ base_footprint（投影点）→ base_link（底盘）。
+-->
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
-    <!-- 车体尺寸 -->
-    <xacro:property name="car_length" value="3.0"/>
-    <xacro:property name="car_width" value="1.5"/>
-    <xacro:property name="car_height" value="0.6"/>
+    <!-- 车体尺寸（单位：m） -->
+    <xacro:property name="car_length" value="3.0"/>   <!-- 车长 -->
+    <xacro:property name="car_width" value="1.5"/>    <!-- 车宽 -->
+    <xacro:property name="car_height" value="0.6"/>   <!-- 车高 -->
 
-    <!-- 离地间隙 -->
+    <!-- 离地间隙：底盘底部距地面的高度（单位：m） -->
     <xacro:property name="ground_height" value="0.2"/>
 
-    <!-- 包含子文件, 要在参数定义之后, 子文件才能使用父文件的参数 -->
+    <!-- 包含车轮子文件（须在参数定义之后，子文件才能使用父文件参数） -->
     <xacro:include filename="car_wheels.xacro"/>
 
-    <!-- 颜色 -->
+    <!-- 颜色：黄色车身材质 -->
     <material name="yellow">
         <color rgba="0.9 0.6 0.0 0.7"/>
     </material>
 
-    <!-- 根坐标 -->
+    <!-- 根坐标系：地图坐标系（固定参考系） -->
     <link name="map"/>
 
-    <!-- 底盘在map的投影点 -->
+    <!-- 底盘在 map 上的投影点（位于地面上） -->
     <link name="base_footprint"/>
 
-    <!-- 底盘 -->
+    <!-- 底盘（车身本体） -->
     <link name="base_link">
         <visual>
+            <!-- 车身几何：长方体，尺寸由参数指定 -->
             <geometry>
                 <box size="${car_length} ${car_width} ${car_height}"/>
             </geometry>
+            <!-- 使用黄色材质 -->
             <material name="yellow"/>
         </visual>
     </link>
 
-    <!-- 投影点关联到地图 -->
+    <!-- 投影点关联到地图（固定关节） -->
     <joint name="footprint_to_map" type="fixed">
         <parent link="map"/>
         <child link="base_footprint"/>
     </joint>
 
-    <!-- 底盘关联到投影点 -->
+    <!-- 底盘关联到投影点（固定关节）
+         z 方向抬高 (车高/2 + 离地间隙)，使车身底面离地 -->
     <joint name="base_to_footprint" type="fixed">
         <parent link="base_footprint"/>
         <child link="base_link"/>

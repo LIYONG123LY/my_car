@@ -1,5 +1,11 @@
 <?xml version="1.0"?>
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<!-- =============================================================================
+     planning 包清单（package.xml）
+     =============================================================================
+     作用：声明 planning 核心规划包的基本信息与依赖关系。
+     说明：该包为 C++ 包，包含规划各子模块与节点。
+-->
 <package format="3">
   <name>planning</name>
   <version>0.0.0</version>
@@ -7,7 +13,10 @@
   <maintainer email="codspielen@git.com">codspielen</maintainer>
   <license>TODO: License declaration</license>
 
+  <!-- 构建工具依赖 -->
   <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <!-- 核心库依赖 -->
   <depend>rclcpp</depend>
   <depend>tf2</depend>
   <depend>tf2_ros</depend>
@@ -18,12 +27,14 @@
   <depend>yaml-cpp</depend>
   <depend>ament_index_cpp</depend>
 
+  <!-- 运行时依赖：launch 与模型 / 可视化工具 -->
   <exec_depend>ros2launch</exec_depend>
   <exec_depend>xacro</exec_depend>
   <exec_depend>robot_state_publisher</exec_depend>
   <exec_depend>joint_state_publisher</exec_depend>
   <exec_depend>rviz2</exec_depend>
 
+  <!-- 测试依赖 -->
   <test_depend>ament_lint_auto</test_depend>
   <test_depend>ament_lint_common</test_depend>
 

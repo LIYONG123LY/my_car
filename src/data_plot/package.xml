@@ -1,5 +1,11 @@
 <?xml version="1.0"?>
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<!-- =============================================================================
+     data_plot 包清单（package.xml）
+     =============================================================================
+     作用：声明 data_plot 可视化调试包的基本信息与依赖关系。
+     说明：该包为 Python（ament_python）包，用于订阅规划输出并绘图。
+-->
 <package format="3">
   <name>data_plot</name>
   <version>0.0.0</version>
@@ -7,8 +13,11 @@
   <maintainer email="codspielen@git.com">codspielen</maintainer>
   <license>TODO: License declaration</license>
 
+  <!-- 依赖：ROS 2 Python 客户端库、自定义消息与绘图库 -->
   <depend>rclpy</depend>
   <depend>base_msgs</depend>
+  <exec_depend>python3-numpy</exec_depend>
+  <exec_depend>python3-matplotlib</exec_depend>
 
   <export>
     <build_type>ament_python</build_type>

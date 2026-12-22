@@ -1,38 +1,51 @@
-<!-- 车轮 -->
+<?xml version="1.0"?>
+<!-- =============================================================================
+     car_wheels.xacro —— 主车车轮
+     =============================================================================
+     作用：定义主车四个车轮（左右前后）及前后轮的连接关节。
+     说明：前轮带转向节（可转向），后轮仅可滚动。
+-->
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
-    <!-- 车轮尺寸 -->
+    <!-- 车轮尺寸（单位：m）
+         车轮半径由车高、离地间隙和车轮 z 偏移共同决定，
+         使车轮正好接触地面 -->
     <xacro:property name="wheel_radius" value="${car_height / 2.0 + wheel_joint_z + ground_height}"/>
-    <xacro:property name="wheel_width" value="0.3"/>
+    <xacro:property name="wheel_width" value="0.3"/>   <!-- 车轮宽度 -->
 
-    <!-- 车轮偏移量 -->
-    <xacro:property name="wheel_joint_x" value="${car_length / 2.0 - 0.4}"/>
-    <xacro:property name="wheel_joint_y" value="${car_width / 2.0 + wheel_width/ 2.0 + 0.1}"/>
-    <xacro:property name="wheel_joint_z" value="-0.2"/>
+    <!-- 车轮安装偏移量（相对 base_link 的 x/y/z 位置） -->
+    <xacro:property name="wheel_joint_x" value="${car_length / 2.0 - 0.4}"/>   <!-- 前后轮纵向位置 -->
+    <xacro:property name="wheel_joint_y" value="${car_width / 2.0 + wheel_width/ 2.0 + 0.1}"/> <!-- 左右轮横向位置 -->
+    <xacro:property name="wheel_joint_z" value="-0.2"/>   <!-- 车轮纵向（垂直）偏移 -->
 
-    <!-- 颜色 -->
+    <!-- 颜色：黑色车轮材质 -->
     <material name="black">
         <color rgba="0.0 0.0 0.0 0.7"/>
     </material>
 
-    <!-- 车轮几何 -->
+    <!-- 车轮几何宏：生成一个圆柱体车轮 link
+         params: wheel_name —— 车轮名称 -->
     <xacro:macro name="wheel_geometry" params="wheel_name">
         <link name="${wheel_name}">
             <visual>
+                <!-- 圆柱体车轮 -->
                 <geometry>
                     <cylinder radius="${wheel_radius}" length="${wheel_width}"/>
                 </geometry>
+                <!-- 绕 x 轴旋转 90 度，使圆柱轴线朝向左右方向 -->
                 <origin rpy="${PI / 2.0} 0.0 0.0"/>
+                <!-- 黑色材质 -->
                 <material name="black"/>
             </visual>
         </link>
     </xacro:macro>
 
-    <!-- 后轮函数 -->
+    <!-- 后轮宏：生成后轮几何并连接到 base_link（可连续滚动，不可转向）
+         params: wheel_name —— 车轮名称；left_flag —— 左右标志（1=左, -1=右） -->
     <xacro:macro name="wheel_rear_func" params="wheel_name left_flag">
         <!-- 车轮几何 -->
         <xacro:wheel_geometry wheel_name="${wheel_name}"/>
 
-        <!-- 车轮关联到base_link -->
+        <!-- 车轮关联到 base_link（连续转动关节，绕 y 轴滚动） -->
         <joint name="${wheel_name}_rolling" type="continuous">
             <parent link="base_link"/>
             <child link="${wheel_name}"/>
@@ -41,15 +54,16 @@
         </joint>
     </xacro:macro>
 
-    <!-- 前轮函数 -->
+    <!-- 前轮宏：生成前轮几何，通过转向节连接到 base_link（可转向 + 可滚动）
+         params: wheel_name —— 车轮名称；left_flag —— 左右标志（1=左, -1=右） -->
     <xacro:macro name="wheel_front_func" params="wheel_name left_flag">
         <!-- 车轮几何 -->
         <xacro:wheel_geometry wheel_name="${wheel_name}"/>
 
-        <!-- 转向节几何 -->
+        <!-- 转向节几何（连接车轮与底盘的中间 link） -->
         <link name="${wheel_name}_steering_knuckle"/>
 
-        <!-- 转向节关联到base_link -->
+        <!-- 转向节关联到 base_link（转动关节，绕 z 轴转向，限位 ±30°） -->
         <joint name="${wheel_name}_turning" type="revolute">
             <parent link="base_link"/>
             <child link="${wheel_name}_steering_knuckle"/>
@@ -58,7 +72,7 @@
             <limit effort="0.0" velocity="0.0" lower="-${PI / 6.0}" upper="${PI / 6.0}" />
         </joint>
 
-        <!-- 车轮关联到转向节 -->
+        <!-- 车轮关联到转向节（连续转动关节，绕 y 轴滚动） -->
         <joint name="${wheel_name}_rolling" type="continuous">
             <parent link="${wheel_name}_steering_knuckle"/>
             <child link="${wheel_name}"/>
@@ -67,7 +81,8 @@
         </joint>
     </xacro:macro>
 
-    <!-- 生成4个车轮 -->
+    <!-- 生成四个车轮：左前、右前（可转向）、左后、右后（仅滚动）
+         left_flag：1 表示左，-1 表示右 -->
     <xacro:wheel_front_func wheel_name="left_front" left_flag="1"/>
     <xacro:wheel_front_func wheel_name="right_front" left_flag="-1"/>
     <xacro:wheel_rear_func wheel_name="left_rear" left_flag="1"/>

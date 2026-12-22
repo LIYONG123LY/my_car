@@ -1,31 +1,38 @@
-<!-- 摄像头 -->
+<?xml version="1.0"?>
+<!-- =============================================================================
+     car_camera.xacro —— 主车摄像头
+     =============================================================================
+     作用：定义主车顶部的摄像头模型，并固定在底盘上。
+-->
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
-    <!-- 摄像头尺寸 -->
-    <xacro:property name="camera_length" value="0.1"/>
-    <xacro:property name="camera_width" value="0.8"/>
-    <xacro:property name="camera_height" value="0.2"/>
+    <!-- 摄像头尺寸（单位：m） -->
+    <xacro:property name="camera_length" value="0.1"/>  <!-- 长 -->
+    <xacro:property name="camera_width" value="0.8"/>   <!-- 宽 -->
+    <xacro:property name="camera_height" value="0.2"/>  <!-- 高 -->
 
-    <!-- 摄像头偏移量 -->
-    <xacro:property name="camera_joint_x" value="${car_length / 2.0 - 0.02}"/>
-    <xacro:property name="camera_joint_y" value="0.0"/>
-    <xacro:property name="camera_joint_z" value="${car_height / 2.0 + camera_height / 2.0}"/>
+    <!-- 摄像头安装偏移量（相对 base_link 的 x/y/z 位置） -->
+    <xacro:property name="camera_joint_x" value="${car_length / 2.0 - 0.02}"/>  <!-- 略靠车头 -->
+    <xacro:property name="camera_joint_y" value="0.0"/>                          <!-- 居中 -->
+    <xacro:property name="camera_joint_z" value="${car_height / 2.0 + camera_height / 2.0}"/> <!-- 车顶上方 -->
 
-    <!-- 颜色 -->
+    <!-- 颜色：红色摄像头材质 -->
     <material name="red">
         <color rgba="1.0 0.0 0.0 0.8"/>
     </material>
 
-    <!-- 摄像头几何 -->
+    <!-- 摄像头几何体 -->
     <link name="camera">
         <visual>
+            <!-- 长方体摄像头 -->
             <geometry>
                 <box size="${camera_length} ${camera_width} ${camera_height}"/>
             </geometry>
+            <!-- 红色材质 -->
             <material name="red"/>
         </visual>
     </link>
 
-    <!-- 摄像头关联到base_link -->
+    <!-- 摄像头关联到 base_link（固定关节） -->
     <joint name="camera2base_link" type="fixed">
         <parent link="base_link"/>
         <child link="camera"/>
