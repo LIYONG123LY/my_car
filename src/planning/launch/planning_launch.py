@@ -59,10 +59,10 @@ def generate_launch_description():
     # 启动全局路径服务器节点
 
     # 启动规划节点
-    planning_process = Node(
+    planning_node = Node(
         package="planning",
-        executable="planning_process",
-        name="planning_process",
+        executable="planning_node",
+        name="planning_node",
     )
 
     # 节点分组
@@ -77,7 +77,7 @@ def generate_launch_description():
     planning = GroupAction(
         actions=[
             PushRosNamespace("planning"),
-            planning_process,
+            planning_node,
         ]
     )
 
